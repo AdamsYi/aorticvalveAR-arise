@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AriseScore</title>
+    <meta
+      name="description"
+      content="Aortic Regurgitation/Insufficiency Survival Estimation"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f172a'/%3E%3Cpath d='M4 11.5 7.8 4l3.8 7.5H9.9l-.7-1.6H6.4l-.7 1.6H4Zm3-3h1.7L7.9 6.4 7 8.5Z' fill='%23fff'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <main class="page-main">
+        <header class="page-header">
+          <h1>
+            ARISE (Aortic Regurgitation/<wbr />Insufficiency Survival
+            Estimation) Score
+          </h1>
+          <p>
+            Predict survival with and without aortic valve repair/<wbr />replacement
+            in 3 months for patients with moderately-severe to severe AR
+          </p>
+        </header>
+
+        <div class="workspace-grid">
+          <section class="left-column" aria-label="Calculator input">
+            <article class="tabs-card">
+              <div class="tab-list" role="tablist" aria-label="Calculator overview">
+                <button
+                  class="tab-button is-active"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="panel-who"
+                  data-tab="who"
+                >
+                  <span>Who</span>
+                </button>
+                <button
+                  class="tab-button"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panel-how"
+                  data-tab="how"
+                >
+                  <span>How</span>
+                </button>
+                <button
+                  class="tab-button"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panel-why"
+                  data-tab="why"
+                >
+                  <span>Why</span>
+                </button>
+              </div>
+              <div class="tab-panel-wrap">
+                <div class="tab-panel is-active" id="panel-who" role="tabpanel">
+                  For patients with
+                  <strong>moderately-severe to severe chronic aortic regurgitation (AR)</strong>.
+                </div>
+                <div class="tab-panel" id="panel-how" role="tabpanel" hidden>
+                  <strong>Estimate and compare 1-, 3-, and 5-year survival</strong>
+                  with and without aortic valve repair/<wbr />replacement, stratified
+                  by three risk levels: low, intermediate, and high. While our
+                  nomogram provides survival estimates, it is essential to consider
+                  baseline survival trajectory, net surgical benefit, and guideline
+                  recommendations during the shared decision-making process.
+                </div>
+                <div class="tab-panel" id="panel-why" role="tabpanel" hidden>
+                  Designed for <strong>individual risk estimation</strong> in daily
+                  practice, this tool empowers physicians to clearly communicate the
+                  benefits and risks of surgery, enhancing patient-doctor relationships.
+                </div>
+              </div>
+            </article>
+
+            <article class="card form-card">
+              <form id="score-form" novalidate>
+                <div class="form-content">
+                  <div class="field-row slider-row" data-field="age">
+                    <label for="age">
+                      <span class="label-with-info">
+                        <span>Age</span>
+                        <span class="info-tip" tabindex="0" aria-label="Age details">
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 16v-4"></path>
+                            <path d="M12 8h.01"></path>
+                          </svg>
+                          <span class="tooltip">
+                            <strong>Age</strong>
+                            <span>
+                              In our database, only 14 patients were over 90 years
+                              old, with just one patient above 95. Therefore, the
+                              risk model may not be fully accurate for this
+                              population. Clinical discretion is advised when
+                              interpreting the score.
+                            </span>
+                          </span>
+                        </span>
+                      </span>
+                    </label>
+                    <input
+                      class="range"
+                      type="range"
+                      min="10"
+                      max="100"
+                      step="1"
+                      value="10"
+                      data-range-for="age"
+                      aria-hidden="true"
+                    />
+                    <div class="number-wrap">
+                      <input
+                        id="age"
+                        name="age"
+                        type="number"
+                        min="10"
+                        max="100"
+                        step="1"
+                        placeholder="10-100"
+                        autofocus
+                      />
+                      <span class="unit-label">years</span>
+                    </div>
+                    <p class="field-error" data-error-for="age"></p>
+                  </div>
+
+                  <div class="field-row select-row" data-field="sex">
+                    <label for="sex">Sex</label>
+                    <div class="select-wrap">
+                      <select id="sex" name="sex" aria-label="Please select sex">
+                        <option value="">Please select...</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                      </select>
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6"></path>
+                      </svg>
+                    </div>
+                    <p class="field-error" data-error-for="sex"></p>
+                  </div>
+
+                  <div class="field-row slider-row" data-field="cci">
+                    <label for="cci">
+                      <span class="label-with-info">
+                        <span>CCI</span>
+                        <span class="info-tip" tabindex="0" aria-label="CCI details">
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 16v-4"></path>
+                            <path d="M12 8h.01"></path>
+                          </svg>
+                          <span class="tooltip">
+                            <strong>Charlson Comorbidity Index</strong>
+                            <span>
+                              Including all fields in the original Charlson
+                              Comorbidity Index, except for age. Further details
+                              can be found in
+                              <a href="https://www.mdcalc.com/calc/3917/charlson-comorbidity-index-cci">MDcalc</a>.
+                            </span>
+                          </span>
+                        </span>
+                      </span>
+                    </label>
+                    <input
+                      class="range"
+                      type="range"
+                      min="0"
+                      max="9"
+                      step="1"
+                      value="0"
+                      data-range-for="cci"
+                      aria-hidden="true"
+                    />
+                    <div class="number-wrap">
+                      <input
+                        id="cci"
+                        name="cci"
+                        type="number"
+                        min="0"
+                        max="9"
+                        step="1"
+                        placeholder="0-9"
+                      />
+                      <span class="unit-label">points</span>
+                    </div>
+                    <p class="field-error" data-error-for="cci"></p>
+                  </div>
+
+                  <div class="field-row select-row" data-field="nyha">
+                    <label for="nyha">
+                      <span class="label-with-info">
+                        <span>NYHA</span>
+                        <span class="info-tip" tabindex="0" aria-label="NYHA details">
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 16v-4"></path>
+                            <path d="M12 8h.01"></path>
+                          </svg>
+                          <span class="tooltip">
+                            <strong>New York Heart Association classification</strong>
+                            <span>
+                              In our database, only 11 patients were classified as
+                              NYHA IV, so the risk model may not be fully accurate
+                              for this population. Clinical discretion is advised
+                              when interpreting the score.
+                            </span>
+                          </span>
+                        </span>
+                      </span>
+                    </label>
+                    <div class="select-wrap">
+                      <select id="nyha" name="nyha" aria-label="Please select NYHA">
+                        <option value="">Please select...</option>
+                        <option value="1">NYHA I</option>
+                        <option value="2">NYHA II</option>
+                        <option value="3">NYHA III</option>
+                        <option value="4">NYHA IV</option>
+                      </select>
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6"></path>
+                      </svg>
+                    </div>
+                    <p class="field-error" data-error-for="nyha"></p>
+                  </div>
+
+                  <div class="field-row slider-row" data-field="aodi">
+                    <label for="aodi">
+                      <span class="label-with-info">
+                        <span>AoDi</span>
+                        <span class="info-tip" tabindex="0" aria-label="AoDi details">
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 16v-4"></path>
+                            <path d="M12 8h.01"></path>
+                          </svg>
+                          <span class="tooltip">
+                            <strong>Aortic root diameter index</strong>
+                            <span>
+                              Maximal size of aortic root or ascending aorta
+                              normalized by body surface area.
+                            </span>
+                          </span>
+                        </span>
+                      </span>
+                    </label>
+                    <input
+                      class="range"
+                      type="range"
+                      min="15"
+                      max="70"
+                      step="1"
+                      value="15"
+                      data-range-for="aodi"
+                      aria-hidden="true"
+                    />
+                    <div class="number-wrap">
+                      <input
+                        id="aodi"
+                        name="aodi"
+                        type="number"
+                        min="15"
+                        max="70"
+                        step="1"
+                        placeholder="15-70"
+                      />
+                      <span class="unit-label">mm/m<sup>2</sup></span>
+                    </div>
+                    <p class="field-error" data-error-for="aodi"></p>
+                  </div>
+
+                  <div class="field-row slider-row" data-field="lvef">
+                    <label for="lvef">LVEF</label>
+                    <input
+                      class="range"
+                      type="range"
+                      min="20"
+                      max="80"
+                      step="1"
+                      value="20"
+                      data-range-for="lvef"
+                      aria-hidden="true"
+                    />
+                    <div class="number-wrap">
+                      <input
+                        id="lvef"
+                        name="lvef"
+                        type="number"
+                        min="20"
+                        max="80"
+                        step="1"
+                        placeholder="20-80"
+                      />
+                      <span class="unit-label">%</span>
+                    </div>
+                    <p class="field-error" data-error-for="lvef"></p>
+                  </div>
+
+                  <div class="field-row slider-row" data-field="lvesdi">
+                    <label for="lvesdi">
+                      <span class="label-with-info">
+                        <span>LVESDi</span>
+                        <span class="info-tip" tabindex="0" aria-label="LVESDi details">
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 16v-4"></path>
+                            <path d="M12 8h.01"></path>
+                          </svg>
+                          <span class="tooltip">
+                            <strong>Left ventricular end-systolic diameter index</strong>
+                            <span>
+                              Left ventricular end-systolic diameter normalized by
+                              body surface area.
+                            </span>
+                          </span>
+                        </span>
+                      </span>
+                    </label>
+                    <input
+                      class="range"
+                      type="range"
+                      min="10"
+                      max="50"
+                      step="1"
+                      value="10"
+                      data-range-for="lvesdi"
+                      aria-hidden="true"
+                    />
+                    <div class="number-wrap">
+                      <input
+                        id="lvesdi"
+                        name="lvesdi"
+                        type="number"
+                        min="10"
+                        max="50"
+                        step="1"
+                        placeholder="10-50"
+                      />
+                      <span class="unit-label">mm/m<sup>2</sup></span>
+                    </div>
+                    <p class="field-error" data-error-for="lvesdi"></p>
+                  </div>
+                </div>
+
+                <footer class="form-footer">
+                  <button class="button button-secondary" type="button" id="reset-button">
+                    Reset
+                  </button>
+                  <button class="button button-primary" type="submit">Submit</button>
+                </footer>
+              </form>
+            </article>
+          </section>
+
+          <div class="mobile-separator" hidden></div>
+
+          <section class="right-column" id="results" aria-live="polite" hidden>
+            <article class="card nomogram-card">
+              <svg
+                id="nomogram-svg"
+                class="nomogram-svg"
+                viewBox="0 0 639 316"
+                role="img"
+                aria-label="ARISE score nomogram with calculated arrows"
+              >
+                <image href="nomogram-template.min.svg" x="0" y="0" width="639" height="316"></image>
+                <g id="nomogram-overlay"></g>
+              </svg>
+            </article>
+
+            <article class="card result-card">
+              <div class="table-scroll">
+                <table class="result-table">
+                  <thead>
+                    <tr>
+                      <th></th>
+                      <th id="no-header">
+                        AVS in 3 months:<br class="narrow-break" />
+                        <strong class="no-accent">NO</strong>
+                      </th>
+                      <th id="yes-header">
+                        AVS in 3 months:<br class="narrow-break" />
+                        <strong class="yes-accent">YES</strong>
+                      </th>
+                      <th>Survival benefit of AVS</th>
+                    </tr>
+                  </thead>
+                  <tbody id="result-body"></tbody>
+                </table>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
